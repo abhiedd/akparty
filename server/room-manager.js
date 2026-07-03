@@ -1,0 +1,35 @@
+export function createRoomManager() {
+  const rooms = new Map();
+
+  function join(roomId, socket) {
+    if (!rooms.has(roomId)) {
+      rooms.set(roomId, new Set());
+    }
+    rooms.get(roomId).add(socket);
+  }
+
+  function leave(roomId, socket) {
+    const members = rooms.get(roomId);
+    if (!members) return;
+    members.delete(socket);
+    if (members.size === 0) {
+      rooms.delete(roomId);
+    }
+  }
+
+  function broadcast(roomId, message, senderSocket) {
+    const members = rooms.get(roomId);
+    if (!members) return;
+    for (const member of members) {
+      if (member !== senderSocket) {
+        member.send(message);
+      }
+    }
+  }
+
+  function roomSize(roomId) {
+    return rooms.get(roomId)?.size ?? 0;
+  }
+
+  return { join, leave, broadcast, roomSize };
+}
