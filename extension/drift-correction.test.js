@@ -17,3 +17,12 @@ test('handles negative drift the same as positive drift', () => {
 test('throws for non-numeric input', () => {
   assert.throws(() => computeDriftCorrection('a', 1, 2), TypeError);
 });
+
+test('treats drift exactly at the threshold as within tolerance', () => {
+  assert.equal(computeDriftCorrection(100, 102, 2), null);
+});
+
+test('throws for NaN or Infinity input', () => {
+  assert.throws(() => computeDriftCorrection(NaN, 105, 2), TypeError);
+  assert.throws(() => computeDriftCorrection(100, Infinity, 2), TypeError);
+});
