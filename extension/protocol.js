@@ -8,13 +8,13 @@ export function isValidMessage(msg) {
     case 'play':
     case 'pause':
     case 'seek':
-      return typeof msg.time === 'number';
+      return Number.isFinite(msg.time);
     case 'reaction':
       return typeof msg.emoji === 'string' && msg.emoji.length > 0;
     case 'chat':
       return typeof msg.text === 'string' && msg.text.length > 0;
     case 'heartbeat':
-      return typeof msg.time === 'number' && typeof msg.paused === 'boolean';
+      return Number.isFinite(msg.time) && typeof msg.paused === 'boolean';
     default:
       return false;
   }
