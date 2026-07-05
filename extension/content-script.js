@@ -49,6 +49,7 @@
       echoSuppressor.markApplied('seek');
       video.currentTime = message.time;
     } else if (message.type === 'heartbeat') {
+      if (!Number.isFinite(video.currentTime)) return;
       const correctedTime = computeDriftCorrection(video.currentTime, message.time, DRIFT_THRESHOLD_SECONDS);
       if (correctedTime !== null) {
         echoSuppressor.markApplied('seek');
