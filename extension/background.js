@@ -32,19 +32,23 @@ function connect(host, room) {
   currentRoom = room;
   storeSession(room, host);
 
-  socket = new WebSocket(`wss://${host}/ws?room=${encodeURIComponent(room)}`);
+  const thisSocket = new WebSocket(`wss://${host}/ws?room=${encodeURIComponent(room)}`);
+  socket = thisSocket;
 
-  socket.addEventListener('open', () => {
+  thisSocket.addEventListener('open', () => {
+    if (socket !== thisSocket) return;
     reconnectAttempts = 0;
     broadcastToJioHotstarTabs({ type: 'connection-status', status: 'connected' });
   });
 
-  socket.addEventListener('message', (event) => {
+  thisSocket.addEventListener('message', (event) => {
+    if (socket !== thisSocket) return;
     const payload = decodeMessage(event.data);
     broadcastToJioHotstarTabs({ type: 'remote-message', payload });
   });
 
-  socket.addEventListener('close', () => {
+  thisSocket.addEventListener('close', () => {
+    if (socket !== thisSocket) return;
     if (reconnectAttempts < MAX_RECONNECT_ATTEMPTS) {
       broadcastToJioHotstarTabs({ type: 'connection-status', status: 'reconnecting' });
       const delay = RECONNECT_DELAYS_MS[reconnectAttempts];
@@ -56,8 +60,8 @@ function connect(host, room) {
     }
   });
 
-  socket.addEventListener('error', () => {
-    socket.close();
+  thisSocket.addEventListener('error', () => {
+    thisSocket.close();
   });
 }
 
