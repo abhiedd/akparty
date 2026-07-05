@@ -1,24 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import http from 'node:http';
-import { WebSocketServer, WebSocket } from 'ws';
-import { createRoomManager } from './room-manager.js';
+import { WebSocket } from 'ws';
+import { createServer } from './index.js';
 
 function startTestServer() {
-  const roomManager = createRoomManager();
-  const server = http.createServer();
-  const wss = new WebSocketServer({ server, path: '/ws' });
-
-  wss.on('connection', (socket, req) => {
-    const url = new URL(req.url, `http://${req.headers.host}`);
-    const roomId = url.searchParams.get('room');
-    roomManager.join(roomId, socket);
-    socket.on('message', (data) => {
-      roomManager.broadcast(roomId, data.toString(), socket);
-    });
-    socket.on('close', () => roomManager.leave(roomId, socket));
-  });
-
+  const server = createServer();
   return new Promise((resolve) => {
     server.listen(0, () => {
       const { port } = server.address();
@@ -78,5 +64,20 @@ test('does not broadcast a message to a client in a different room', async () =>
 
   clientA.close();
   clientC.close();
+  server.close();
+});
+
+test('closes the connection with code 4000 when no room parameter is given', async () => {
+  const { server, port } = await startTestServer();
+
+  const client = new WebSocket(`ws://localhost:${port}/ws`);
+
+  const closeEvent = await new Promise((resolve) => {
+    client.on('close', (code, reason) => resolve({ code, reason: reason.toString() }));
+  });
+
+  assert.equal(closeEvent.code, 4000);
+  assert.equal(closeEvent.reason, 'Missing room parameter');
+
   server.close();
 });
