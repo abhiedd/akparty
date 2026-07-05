@@ -1,0 +1,127 @@
+#watch-party-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 2147483647;
+  font-family: sans-serif;
+  pointer-events: none;
+}
+
+#wp-toggle-tab {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: 8px 0 0 8px;
+  padding: 12px 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+#wp-panel {
+  position: fixed;
+  top: 0;
+  right: 40px;
+  width: 280px;
+  height: 100%;
+  background: rgba(20, 20, 20, 0.92);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+#wp-panel.wp-hidden {
+  display: none;
+}
+
+#wp-status {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+
+#wp-emojis {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.wp-emoji-button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#wp-chat-history {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.wp-chat-line {
+  margin-bottom: 4px;
+}
+
+.wp-chat-self {
+  text-align: right;
+  color: #8ab4f8;
+}
+
+.wp-chat-remote {
+  text-align: left;
+  color: #f8b48a;
+}
+
+#wp-chat-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  border-radius: 4px;
+  border: none;
+}
+
+#wp-burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wp-burst {
+  position: absolute;
+  bottom: 10%;
+  font-size: 32px;
+  animation: wp-float-up 2s ease-out forwards;
+}
+
+@keyframes wp-float-up {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-200px); }
+}
+
+.wp-chat-toast {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  animation: wp-fade-out 4s ease-in forwards;
+}
+
+@keyframes wp-fade-out {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
