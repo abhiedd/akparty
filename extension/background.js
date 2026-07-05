@@ -28,6 +28,7 @@ function connect(host, room) {
   if (socket) {
     socket.close();
   }
+  reconnectAttempts = 0;
   currentHost = host;
   currentRoom = room;
   storeSession(room, host);
@@ -35,6 +36,7 @@ function connect(host, room) {
   const thisSocket = new WebSocket(`wss://${host}/ws?room=${encodeURIComponent(room)}`);
   socket = thisSocket;
 
+  // Guard: ignore events from a socket superseded by a newer connect() call.
   thisSocket.addEventListener('open', () => {
     if (socket !== thisSocket) return;
     reconnectAttempts = 0;
@@ -65,6 +67,14 @@ function connect(host, room) {
   });
 }
 
+async function ensureConnected() {
+  if (socket) return;
+  const { room, host } = await chrome.storage.local.get(['room', 'host']);
+  if (room && host) {
+    connect(host, room);
+  }
+}
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message.type === 'connect') {
     connect(message.host, message.room);
@@ -74,6 +84,8 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message.type === 'send') {
     if (socket && socket.readyState === WebSocket.OPEN) {
       socket.send(encodeMessage(message.payload));
+    } else if (!socket) {
+      ensureConnected();
     }
     return false;
   }
