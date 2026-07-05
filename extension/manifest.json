@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Watch Party Sync",
+  "version": "1.0.0",
+  "description": "Sync JioHotstar playback with reactions and chat between two people.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://*.jiohotstar.com/*",
+    "*://*.trycloudflare.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.jiohotstar.com/*"],
+      "js": ["content-script.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.trycloudflare.com/join*"],
+      "js": ["join-page-script.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["echo-suppression.js", "drift-correction.js", "overlay.js"],
+      "matches": ["https://*.jiohotstar.com/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
