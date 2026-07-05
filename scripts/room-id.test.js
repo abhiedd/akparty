@@ -10,5 +10,5 @@ test('generates an 8-character lowercase alphanumeric id', () => {
 
 test('generates different ids across calls', () => {
   const ids = new Set(Array.from({ length: 50 }, () => generateRoomId()));
-  assert.ok(ids.size > 1, 'expected at least some variation across 50 generated ids');
+  assert.ok(ids.size > 40, 'expected at least some variation across 50 generated ids');
 });
