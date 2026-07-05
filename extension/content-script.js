@@ -37,10 +37,12 @@
     if (!video) return;
     if (message.type === 'play') {
       echoSuppressor.markApplied('play');
+      echoSuppressor.markApplied('seek');
       video.currentTime = message.time;
       video.play();
     } else if (message.type === 'pause') {
       echoSuppressor.markApplied('pause');
+      echoSuppressor.markApplied('seek');
       video.currentTime = message.time;
       video.pause();
     } else if (message.type === 'seek') {
