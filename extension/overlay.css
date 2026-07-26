@@ -7,6 +7,76 @@
   pointer-events: none;
 }
 
+/* Presence Pill Indicator (Non-intrusive, auto-hiding on cursor idle) */
+#wp-presence-pill {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 24px;
+  background: rgba(15, 16, 21, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+#wp-presence-pill.wp-presence-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wp-presence-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 10px #2ecc71;
+}
+
+.wp-avatar-group {
+  display: flex;
+  align-items: center;
+}
+
+.wp-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #0f1015;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-left: -8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.wp-avatar:first-child {
+  margin-left: 0;
+}
+
+.wp-avatar-0 { background: linear-gradient(135deg, #e50914, #ff5252); }
+.wp-avatar-1 { background: linear-gradient(135deg, #7b2cbf, #9d4edd); }
+.wp-avatar-2 { background: linear-gradient(135deg, #00b4d8, #0077b6); }
+.wp-avatar-3 { background: linear-gradient(135deg, #ffb703, #fb8500); }
+.wp-avatar-4 { background: linear-gradient(135deg, #2ec4b6, #20bf6b); }
+
 #wp-toggle-tab {
   position: fixed;
   top: 50%;

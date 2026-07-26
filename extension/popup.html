@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AKParty - JioHotstar Watch Party</title>
+  <style>
+    :root {
+      --bg-dark: #0f1015;
+      --card-bg: #1a1c23;
+      --primary: #e50914;
+      --primary-hover: #ff1e27;
+      --accent: #00d2ff;
+      --text: #ffffff;
+      --text-muted: #9aa0a6;
+      --border: #2a2d39;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      background: var(--bg-dark);
+      color: var(--text);
+      box-sizing: border-box;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #252833;
+      color: var(--text-muted);
+    }
+    .status-pill.active {
+      background: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .status-pill.active .status-dot {
+      background: #2ecc71;
+      box-shadow: 0 0 8px #2ecc71;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: #2b2e3b;
+      color: var(--text);
+      margin-top: 8px;
+    }
+    .btn-secondary:hover {
+      background: #363a4a;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 14px 0;
+      position: relative;
+    }
+    .divider::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider span {
+      position: relative;
+      background: var(--bg-dark);
+      padding: 0 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #121319;
+      color: var(--text);
+      font-size: 13px;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .party-info {
+      text-align: center;
+    }
+    .room-code-display {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin: 8px 0;
+      font-family: monospace;
+    }
+
+    .footer {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .settings-toggle {
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .settings-panel {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .settings-panel.open {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">🍿 AKParty</div>
+    <div id="statusPill" class="status-pill">
+      <span class="status-dot"></span>
+      <span id="statusText">Offline</span>
+    </div>
+  </div>
+
+  <!-- STATE A: NO PARTY ACTIVE -->
+  <div id="noPartyView">
+    <div class="card">
+      <button id="startPartyBtn" class="btn btn-primary">
+        <span>🎉</span> Start AKParty
+      </button>
+    </div>
+
+    <div class="divider"><span>OR</span></div>
+
+    <div class="card">
+      <label style="font-size: 12px; color: var(--text-muted);">Join an existing AKParty:</label>
+      <div class="input-group">
+        <input type="text" id="joinInput" placeholder="Paste link or Party Code..." autocomplete="off">
+        <button id="joinPartyBtn" class="btn btn-primary" style="width: auto; padding: 0 16px;">Join</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATE B: PARTY ACTIVE -->
+  <div id="activePartyView" style="display: none;">
+    <div class="card party-info">
+      <div style="font-size: 12px; color: var(--text-muted);">Active AKParty Code</div>
+      <div id="partyCodeDisplay" class="room-code-display">------</div>
+      <button id="copyLinkBtn" class="btn btn-secondary">
+        📋 Copy Invite Link
+      </button>
+      <button id="leavePartyBtn" class="btn btn-secondary" style="color: #ff5252;">
+        Leave AKParty
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>AKParty for JioHotstar</span>
+    <span id="settingsToggle" class="settings-toggle">Server Settings</span>
+  </div>
+
+  <div id="settingsPanel" class="settings-panel">
+    <label style="font-size: 11px; color: var(--text-muted);">Relay Server Host:</label>
+    <div class="input-group" style="margin-top: 4px;">
+      <input type="text" id="serverHostInput" placeholder="localhost:8787">
+      <button id="saveServerBtn" class="btn btn-secondary" style="width: auto; padding: 0 12px;">Save</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

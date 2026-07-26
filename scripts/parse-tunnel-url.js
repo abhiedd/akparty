@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 
 export function parseTunnelUrl(output) {
-  const match = output.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
+  const match = output.match(/https:\/\/[a-z0-9-]+\.(trycloudflare\.com|loca\.lt)/);
   if (!match) {
-    throw new Error('No trycloudflare.com URL found in cloudflared output');
+    throw new Error('No tunnel URL found in tunnel output');
   }
   return match[0];
 }

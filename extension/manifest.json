@@ -1,12 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "Watch Party Sync",
+  "name": "AKParty",
   "version": "1.0.0",
   "description": "Sync JioHotstar playback with reactions and chat between two people.",
   "permissions": ["storage", "tabs"],
   "host_permissions": [
     "https://*.jiohotstar.com/*",
-    "*://*.trycloudflare.com/*"
+    "https://*.hotstar.com/*",
+    "*://*.trycloudflare.com/*",
+    "*://*.loca.lt/*",
+    "http://localhost:8787/*",
+    "http://127.0.0.1:8787/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -14,13 +18,13 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://*.jiohotstar.com/*"],
+      "matches": ["https://*.jiohotstar.com/*", "https://*.hotstar.com/*"],
       "js": ["content-script.js"],
       "css": ["overlay.css"],
       "run_at": "document_idle"
     },
     {
-      "matches": ["*://*.trycloudflare.com/join*"],
+      "matches": ["*://*.trycloudflare.com/*", "*://*.loca.lt/*"],
       "js": ["join-page-script.js"],
       "run_at": "document_start"
     }
@@ -28,7 +32,7 @@
   "web_accessible_resources": [
     {
       "resources": ["echo-suppression.js", "drift-correction.js", "overlay.js"],
-      "matches": ["https://*.jiohotstar.com/*"]
+      "matches": ["https://*.jiohotstar.com/*", "https://*.hotstar.com/*"]
     }
   ],
   "action": {

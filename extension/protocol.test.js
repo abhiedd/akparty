@@ -50,3 +50,8 @@ test('rejects a chat message with empty text', () => {
 test('rejects a heartbeat message with a non-boolean paused', () => {
   assert.equal(isValidMessage({ type: 'heartbeat', time: 1, paused: 'yes' }), false);
 });
+
+test('encodes and decodes a presence message round-trip', () => {
+  const msg = { type: 'presence', count: 2 };
+  assert.deepEqual(decodeMessage(encodeMessage(msg)), msg);
+});

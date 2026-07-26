@@ -16,8 +16,8 @@ function startTestServer() {
 test('broadcasts a message from one client to another in the same room, not back to sender', async () => {
   const { server, port } = await startTestServer();
 
-  const clientA = new WebSocket(`ws://localhost:${port}/ws?room=test-room`);
-  const clientB = new WebSocket(`ws://localhost:${port}/ws?room=test-room`);
+  const clientA = new WebSocket(`ws://127.0.0.1:${port}/ws?room=test-room`);
+  const clientB = new WebSocket(`ws://127.0.0.1:${port}/ws?room=test-room`);
 
   await Promise.all([
     new Promise((resolve) => clientA.on('open', resolve)),
@@ -46,8 +46,8 @@ test('broadcasts a message from one client to another in the same room, not back
 test('does not broadcast a message to a client in a different room', async () => {
   const { server, port } = await startTestServer();
 
-  const clientA = new WebSocket(`ws://localhost:${port}/ws?room=room-a`);
-  const clientC = new WebSocket(`ws://localhost:${port}/ws?room=room-b`);
+  const clientA = new WebSocket(`ws://127.0.0.1:${port}/ws?room=room-a`);
+  const clientC = new WebSocket(`ws://127.0.0.1:${port}/ws?room=room-b`);
 
   await Promise.all([
     new Promise((resolve) => clientA.on('open', resolve)),
@@ -70,7 +70,7 @@ test('does not broadcast a message to a client in a different room', async () =>
 test('closes the connection with code 4000 when no room parameter is given', async () => {
   const { server, port } = await startTestServer();
 
-  const client = new WebSocket(`ws://localhost:${port}/ws`);
+  const client = new WebSocket(`ws://127.0.0.1:${port}/ws`);
 
   const closeEvent = await new Promise((resolve) => {
     client.on('close', (code, reason) => resolve({ code, reason: reason.toString() }));
